@@ -13,6 +13,7 @@ export class POMmanager{
     cart:Cart
     shipping:Shipping
     logout:Logout
+    
 
     constructor(page:Page){
         this.page=page

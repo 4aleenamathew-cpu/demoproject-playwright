@@ -5,7 +5,7 @@ export class Cart{
     cartlink:Locator
     addtocartbtn:Locator
     phonesection:Locator
-    //addTocartphonesectioncartlink:Locator
+    addTocartphonesectioncartlink:Locator
     cartpage:Locator
     placeorder:Locator
     monitorsection:Locator
@@ -13,11 +13,11 @@ export class Cart{
     item:Locator
     constructor(page:Page){
       this.page=page
-      this.cartlink=page.getByRole("link",{name:'Samsung galaxy s6'})
+      this.cartlink=page.getByRole("link",{name:'Samsung galaxy s7'})
       this.addtocartbtn=page.getByRole("link",{name:'Add to cart'})
       this.phonesection=page.getByRole("link",{name:'Phones'})
       this.monitorsection=page.getByRole("link",{name:'Monitors'})
-      //this.addTocartphonesectioncartlink=page.getByRole("link",{name:"Samsung galaxy s7"})
+      this.addTocartphonesectioncartlink=page.getByRole("link",{name:"Samsung galaxy s7"})
       this.item=page.locator(".card-title")
       
       this.monitorproductlink=page.getByRole("link",{name:"ASUS Full HD"})
@@ -38,9 +38,10 @@ export class Cart{
     }
     async addTocartphonesection(){
       await this.phonesection.click()
+      await this.cartlink.click()
       //await this.addTocartphonesectioncartlink.first().click()
      // this.page.waitForEvent('dialog')
-     await this.item.nth(0).click()
+     //await this.item.nth(0).click()
     await this.addtocartbtn.click()
     
       this.page.on('dialog',async dialog=>{
@@ -55,9 +56,9 @@ export class Cart{
       }
     async addTocartmonitorsection(){
       await this.monitorsection.click()
-     // await this.monitorproductlink.click()
+     await this.monitorproductlink.click()
      // this.page.waitForEvent('dialog')
-      await this.item.nth(9).click()
+     // await this.item.nth(9).click()
     await this.addtocartbtn.click()
     
       this.page.on('dialog',async dialog=>{

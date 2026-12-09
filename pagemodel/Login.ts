@@ -27,6 +27,7 @@ export class Login{
     //expect(dialog.message()).toBe('User does not exist.');
     await dialog.accept()//dimss() can used to cancel
 })*/
+ await expect(this.page.getByText('Welcome '+validusername)).toBeVisible()
     console.log("Login is successfull with valid login credentials")
     
     }
