@@ -23,13 +23,24 @@ export class Signup{
         await this.signupbtn.click()
         await this.username.fill(suname)
         await this.password.fill(spass)
-         await this.page.on("dialog",async dialog=>{
+       /*  await this.page.on("dialog",async dialog=>{
         await this.page.waitForTimeout(3000)
         console.log(dialog.message())
         expect(dialog.message()).toBe("Sign up successful.")
         dialog.accept()
         })
-        await this.signupbtn1.click()
+        await this.signupbtn1.click()*/
+        const dialogPromise = this.page.waitForEvent('dialog');
+
+await this.signupbtn.click();
+
+const dialog = await dialogPromise;
+
+console.log(dialog.message());
+
+expect(dialog.message()).toBe('Sign up successful.');
+
+await dialog.accept();
      
 
         
