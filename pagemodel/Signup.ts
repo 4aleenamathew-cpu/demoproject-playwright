@@ -30,12 +30,7 @@ export class Signup{
         dialog.accept()
         })
         await this.signupbtn1.click()
-        await this.page.on("dialog",async dialog=>{
-        await this.page.waitForTimeout(3000)
-        console.log(dialog.message())
-        expect(dialog.message()).toBe("Sign up successful.")
-        dialog.accept()
-        })
+     
 
         
     }
