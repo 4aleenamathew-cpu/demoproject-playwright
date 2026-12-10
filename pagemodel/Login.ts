@@ -39,8 +39,8 @@ export class Login{
 
         await this.loginbtn.click()
         this.page.on('dialog',async dialog=>{
-    await this.page.waitForTimeout(3000)
-    console.log(dialog.message)
+    //await this.page.waitForTimeout(3000)
+    console.log(dialog.message())
     expect(dialog.message()).toBe('User does not exist.');
     await dialog.accept()//dimss() can used to cancel
 })
@@ -55,7 +55,7 @@ export class Login{
 
         await this.loginbtn.click()
         this.page.on('dialog',async dialog=>{
-    await this.page.waitForTimeout(3000)
+    //await this.page.waitForTimeout(3000)
     console.log(dialog.message())
     expect(dialog.message()).toBe('Wrong password.');
     await dialog.accept()//dimss() can used to cancel
@@ -71,7 +71,7 @@ export class Login{
 
         await this.loginbtn.click()
         this.page.on('dialog',async dialog=>{
-    await this.page.waitForTimeout(3000)
+    //await this.page.waitForTimeout(3000)
     console.log(dialog.message)
     expect(dialog.message()).toBe('User does not exist.');
     await dialog.accept()//dimss() can used to cancel

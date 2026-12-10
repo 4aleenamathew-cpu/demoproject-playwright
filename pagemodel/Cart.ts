@@ -28,7 +28,7 @@ export class Cart{
      await this.cartlink.click()
      await this.addtocartbtn.click()
       this.page.on('dialog',async dialog=>{
-         await this.page.waitForTimeout(3000)
+         //await this.page.waitForTimeout(3000)
          console.log(dialog.message)
          expect(dialog.message()).toBe('Product added.');
          await dialog.accept()
@@ -38,10 +38,12 @@ export class Cart{
     }
     async addTocartphonesection(){
       await this.phonesection.click()
+      await expect(this.cartlink).toBeVisible()
       await this.cartlink.click()
       //await this.addTocartphonesectioncartlink.first().click()
      // this.page.waitForEvent('dialog')
      //await this.item.nth(0).click()
+     await expect(this.addtocartbtn).toBeVisible()
     await this.addtocartbtn.click()
     
       this.page.on('dialog',async dialog=>{
@@ -51,7 +53,9 @@ export class Cart{
          await dialog.accept()
 
       })
+
       await this.cartpage.click()
+      await expect(this.placeorder).toBeVisible()
       await this.placeorder.click()
       }
     async addTocartmonitorsection(){
@@ -59,6 +63,7 @@ export class Cart{
      await this.monitorproductlink.click()
      // this.page.waitForEvent('dialog')
      // await this.item.nth(9).click()
+     await expect(this.addtocartbtn).toBeVisible()
     await this.addtocartbtn.click()
     
       this.page.on('dialog',async dialog=>{
@@ -69,6 +74,7 @@ export class Cart{
 
       })
       await this.cartpage.click()
+      await expect(this.placeorder).toBeVisible()
       await this.placeorder.click()
       }  
 }

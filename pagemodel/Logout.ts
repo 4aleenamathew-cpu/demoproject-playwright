@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 
 
 export class Logout{
@@ -9,6 +9,7 @@ export class Logout{
         this.logout1=page.locator("#logout2")
     }
     async logoutfn(){
+        await expect(this.logout1).toBeVisible()
         await this.logout1.click()
     }
 }

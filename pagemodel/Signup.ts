@@ -28,20 +28,17 @@ export class Signup{
         console.log(dialog.message())
         expect(dialog.message()).toBe("Sign up successful.")
         dialog.accept()
+        })*/
+       await expect(this.signupbtn1).toBeVisible()
+       await this.signupbtn1.click()
+        this.page.on("dialog",async dialog=>{
+       // await this.page.waitForTimeout(3000)
+        //await this.page.waitForEvent('dialog');
+        console.log(dialog.message())
+        expect(dialog.message()).toBe("Sign up successful.")
+        await dialog.accept()
         })
-        await this.signupbtn1.click()*/
-        const dialogPromise = this.page.waitForEvent('dialog');
-
-await this.signupbtn.click();
-
-const dialog = await dialogPromise;
-
-console.log(dialog.message());
-
-expect(dialog.message()).toBe('Sign up successful.');
-
-await dialog.accept();
-     
+        
 
         
     }
