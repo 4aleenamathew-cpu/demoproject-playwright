@@ -21,6 +21,7 @@ export class Login{
     await this.username1.fill(validusername)
     await this.password1.fill(validpassword)
     await this.loginbtn.click()
+    //await this.page.waitForLoadState('networkidle')
    /* this.page.on('dialog',async dialog=>{
     //await this.page.waitForTimeout(3000)
     console.log(dialog.message)

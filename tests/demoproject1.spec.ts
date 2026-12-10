@@ -1,14 +1,19 @@
 import test from "@playwright/test";
 import { POMmanager } from "../pagemodel/POMmanager";
 const testdata=JSON.parse(JSON.stringify(require("../utils/orderdata.json")))
-
+test("Sign up close",async({page})=>{
+    
+const pommanager1=new POMmanager(page)
+const signupobject=pommanager1.getsignup()
+await signupobject.gourl()
+await signupobject.signupclose()
+})
 
 test("Signing into automation site",async({page})=>{
     
 const pommanager1=new POMmanager(page)
 const signupobject=pommanager1.getsignup()
 await signupobject.gourl()
-await signupobject.signupclose()
 await signupobject.signupEnterdata(testdata.username+Date.now(),testdata.password)
 //await page.pause()
 })
@@ -80,6 +85,15 @@ await cartobject.addTocartmonitorsection()
 const shippingobject=pommanager1.getShipping()
 await shippingobject.addDetails()
 await shippingobject.purchase()
+const logoutobject=pommanager1.getLogout()
+await logoutobject.logoutfn()
+//await page.pause()
+})
+test("loginlogout",async({page})=>{
+const pommanager1=new POMmanager(page)
+const loginobject=pommanager1.getlogin()
+await loginobject.gourl1()
+await loginobject.validLogin(testdata.validusername,testdata.validpassword)
 const logoutobject=pommanager1.getLogout()
 await logoutobject.logoutfn()
 //await page.pause()
